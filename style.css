@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Muli:wght@400;700&display=swap");
+
+:root {
+  --radius: 1.5rem;
+  --transition-speed: 0.6s;
+  --overlay: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
+  --bg-light: #f9f9f9;
+  --bg-dark: #1c1c1c;
+  --text-light: #fff;
+  --text-dark: #111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Muli", sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  transition: background var(--transition-speed), color var(--transition-speed);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.title {
+  font-size: 1.5rem;
+}
+
+#themeToggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.cards-container {
+  display: flex;
+  width: 95vw;
+  margin: auto;
+  gap: 1rem;
+  overflow: hidden;
+  height: 80vh;
+}
+
+.card {
+  flex: 0.5;
+  position: relative;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  transition: flex var(--transition-speed) ease, transform 0.4s ease;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+  border-radius: inherit;
+}
+
+.card figcaption {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  color: var(--text-light);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card.active {
+  flex: 5;
+  transform: scale(1.02);
+}
+
+.card.active figcaption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
